@@ -34,6 +34,12 @@
             android:exported="false"
             android:parentActivityName=".ui.games.GamesActivity" />
 
+        <activity
+            android:name=".ui.favorite.FavoriteActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.games.GamesActivity"
+            android:windowSoftInputMode="adjustResize" />
+
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${ads_application_id}" />

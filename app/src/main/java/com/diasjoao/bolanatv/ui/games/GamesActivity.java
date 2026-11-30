@@ -28,6 +28,7 @@ import com.diasjoao.bolanatv.settings.ChannelSettings;
 import com.diasjoao.bolanatv.settings.FavoriteSettings;
 import com.diasjoao.bolanatv.settings.ThemeSettings;
 import com.diasjoao.bolanatv.ui.channels.ChannelsActivity;
+import com.diasjoao.bolanatv.ui.favorite.FavoriteActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.tabs.TabLayout;
@@ -107,6 +108,10 @@ public class GamesActivity extends AppCompatActivity {
             int id = item.getItemId();
             if (id == R.id.action_channels) {
                 startActivity(new Intent(this, ChannelsActivity.class));
+                return true;
+            }
+            if (id == R.id.action_favorite) {
+                startActivity(new Intent(this, FavoriteActivity.class));
                 return true;
             }
             if (id == R.id.action_theme) { showThemeDialog(); return true; }

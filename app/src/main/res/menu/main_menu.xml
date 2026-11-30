@@ -8,6 +8,11 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_favorite"
+        android:title="@string/menu_favorite"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_theme"
         android:title="@string/menu_theme"
         app:showAsAction="never" />
