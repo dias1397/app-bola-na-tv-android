@@ -122,11 +122,40 @@ public class GamesActivity extends AppCompatActivity {
     }
 
     private void setupPager() {
-        pagerAdapter = new DayPagerAdapter(
-                game -> GameSheet.newInstance(game).show(getSupportFragmentManager(), "game"),
-                this::load,
-                this::openChannels,
-                this::showAllChannels);
+        pagerAdapter = new DayPagerAdapter(getApplicationContext(), new DayPagerAdapter.Listener() {
+            @Override
+            public void onGameClick(Game game) {
+                GameSheet.newInstance(game).show(getSupportFragmentManager(), "game");
+            }
+
+            @Override
+            public void onChooseFavorite() {
+                FavoriteSettings.markIntroSeen(GamesActivity.this); // the card never comes back
+                pagerAdapter.refreshSettings();
+                openFavorite();
+            }
+
+            @Override
+            public void onDismissIntro() {
+                FavoriteSettings.markIntroSeen(GamesActivity.this);
+                pagerAdapter.refreshSettings();
+            }
+
+            @Override
+            public void onRefresh() {
+                load();
+            }
+
+            @Override
+            public void onEditChannels() {
+                openChannels();
+            }
+
+            @Override
+            public void onShowAllChannels() {
+                showAllChannels();
+            }
+        });
         pager.setAdapter(pagerAdapter);
 
         pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
@@ -157,9 +186,13 @@ public class GamesActivity extends AppCompatActivity {
         startActivity(new Intent(this, ChannelsActivity.class));
     }
 
+    private void openFavorite() {
+        startActivity(new Intent(this, FavoriteActivity.class));
+    }
+
     private void showAllChannels() {
         ChannelSettings.showAll(this);
-        pagerAdapter.setHiddenKeys(ChannelSettings.hiddenKeys(this));
+        pagerAdapter.refreshSettings();
     }
 
     // ---- Data ----
@@ -221,7 +254,7 @@ public class GamesActivity extends AppCompatActivity {
         if (selected < 0) selected = schedule.todayIndex();
         if (selected < 0) selected = 0;
 
-        pagerAdapter.submit(schedule.games, ChannelSettings.hiddenKeys(this));
+        pagerAdapter.submit(schedule.games);
         if (mediator != null) mediator.detach();
         mediator = new TabLayoutMediator(tabs, pager,
                 (tab, pos) -> tab.setText(schedule.labels.get(pos)));
@@ -318,7 +351,7 @@ public class GamesActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        pagerAdapter.setHiddenKeys(ChannelSettings.hiddenKeys(this));
+        pagerAdapter.refreshSettings();
         ads.resume();
     }
 
