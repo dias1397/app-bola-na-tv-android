@@ -2,7 +2,9 @@ package com.diasjoao.bolanatv.ui.games;
 
 import android.content.Context;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
@@ -109,6 +111,38 @@ public class DayPagerAdapter extends RecyclerView.Adapter<DayPagerAdapter.PageVH
             list = v.findViewById(R.id.list);
             list.setLayoutManager(new LinearLayoutManager(v.getContext()));
             list.setAdapter(adapter);
+            list.addOnItemTouchListener(new RecyclerView.SimpleOnItemTouchListener() {
+                private float startX, startY;
+                private boolean decided;
+
+                @Override
+                public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
+                    switch (e.getActionMasked()) {
+                        case MotionEvent.ACTION_DOWN:
+                            startX = e.getX();
+                            startY = e.getY();
+                            decided = false;
+                            // Keep the day pager from taking over until we know which way the finger moves.
+                            rv.getParent().requestDisallowInterceptTouchEvent(true);
+                            break;
+
+                        case MotionEvent.ACTION_MOVE:
+                            if (decided) break;
+                            float dx = Math.abs(e.getX() - startX);
+                            float dy = Math.abs(e.getY() - startY);
+                            int slop = ViewConfiguration.get(rv.getContext()).getScaledTouchSlop();
+                            if (dx > slop || dy > slop) {
+                                decided = true;
+                                if (dx > dy * 1.5f) {
+                                    rv.getParent().requestDisallowInterceptTouchEvent(false);
+                                }
+                            }
+                            break;
+                    }
+                    return false;
+                }
+            });
+
             adapter.setOnGameClick(click);
 
             emptyView = v.findViewById(R.id.channels_empty);
