@@ -1,0 +1,24 @@
+{
+  "groups": [
+    { "country": "Portugal", "name": "Liga Portugal", "teams": [
+      { "id": "academico-viseu", "name": "Académico de Viseu", "aliases": ["Académico", "Académico Viseu"] },
+      { "id": "alverca", "name": "Alverca", "aliases": ["FC Alverca"] },
+      { "id": "arouca", "name": "Arouca", "aliases": ["FC Arouca"] },
+      { "id": "benfica", "name": "Benfica", "aliases": ["SL Benfica"] },
+      { "id": "casa-pia", "name": "Casa Pia", "aliases": ["Casa Pia AC"] },
+      { "id": "estoril", "name": "Estoril Praia", "aliases": ["Estoril"] },
+      { "id": "estrela-amadora", "name": "Estrela da Amadora", "aliases": ["Est. Amadora", "Estrela Amadora", "CF Estrela da Amadora"] },
+      { "id": "famalicao", "name": "Famalicão", "aliases": ["FC Famalicão"] },
+      { "id": "fc-porto", "name": "FC Porto", "aliases": ["Porto"] },
+      { "id": "gil-vicente", "name": "Gil Vicente", "aliases": ["Gil Vicente FC"] },
+      { "id": "maritimo", "name": "Marítimo", "aliases": ["CS Marítimo"] },
+      { "id": "moreirense", "name": "Moreirense", "aliases": ["Moreirense FC"] },
+      { "id": "nacional", "name": "Nacional", "aliases": ["CD Nacional", "Nacional da Madeira"] },
+      { "id": "rio-ave", "name": "Rio Ave", "aliases": ["Rio Ave FC"] },
+      { "id": "santa-clara", "name": "Santa Clara", "aliases": ["CD Santa Clara"] },
+      { "id": "sc-braga", "name": "SC Braga", "aliases": ["Braga", "Sporting Braga", "Sporting de Braga"] },
+      { "id": "sporting", "name": "Sporting", "aliases": ["Sporting CP", "Sporting Clube de Portugal"] },
+      { "id": "vitoria-sc", "name": "Vitória SC", "aliases": ["Vitória Guimarães", "Vitória de Guimarães", "V. Guimarães"] }
+    ]}
+  ]
+}
