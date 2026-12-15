@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primaryColor">#43a047</color>
-    <color name="primaryLightColor">#76d275</color>
-    <color name="primaryDarkColor">#00701a</color>
+    <color name="bp_background">#E9ECE5</color>
+    <color name="bp_surface">#F4F5F0</color>
+    <color name="bp_outline">#D0D7CC</color>
+    <color name="bp_on_surface">#1B2620</color>
+    <color name="bp_on_surface_muted">#566559</color>
+    <color name="bp_accent">#266B43</color>
+    <color name="bp_on_accent">#F4F5F0</color>
+    <color name="bp_band">#C5D6C9</color>
+    <color name="bp_band_text">#1E4D33</color>
 
-    <color name="secondaryColor">#455a64</color>
-    <color name="secondaryLightColor">#718792</color>
-    <color name="secondaryDarkColor">#1c313a</color>
+    <color name="bp_header">#1E4D33</color>
+    <color name="bp_header_title">#FFFFFF</color>
+    <color name="bp_tab_unselected">#B7D1C0</color>
+    <color name="bp_tab_selected">#FFFFFF</color>
+    <color name="bp_tab_indicator">#8FE0AE</color>
+    <color name="bp_skeleton">#DCE1D7</color>
 
-    <color name="primaryTextColor">#000000</color>
-
-    <color name="secondaryTextColor">#ffffff</color>
-
-    <color name="lightGrey">#dddddd</color>
+    <color name="bp_fav_band">#BCD7C4</color>
+    <color name="bp_fav_band_text">#14381F</color>
+    <color name="bp_fav_outline">#7FB08F</color>
+    <color name="bp_fill">#DCE4D8</color>
 </resources>

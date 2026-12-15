@@ -6,9 +6,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
-    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <application
+        android:name=".BolaApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -18,25 +19,30 @@
         android:usesCleartextTraffic="true">
 
         <activity
-            android:name=".activities.LoadingActivity"
-            android:label="Bola na Tv"
-            android:exported="true">
+            android:name=".ui.games.GamesActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".activities.MainActivity" />
-        <activity android:name=".activities.SettingsActivity" />
 
-        <activity android:name=".activities.DetailsActivity"
-                  android:theme="@style/AppThemeBar"/>
-        <activity android:name=".activities.PrivacyActivity"
-                  android:theme="@style/AppThemeBar" />
+        <activity
+            android:name=".ui.channels.ChannelsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.games.GamesActivity" />
+
+        <activity
+            android:name=".ui.favorite.FavoriteActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.games.GamesActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="${ads_application_id}"/>
-    </application>
+            android:value="${ads_application_id}" />
 
+    </application>
 </manifest>

@@ -1,18 +1,42 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
+<resources>
     <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/primaryColor</item>
-        <item name="colorPrimaryDark">@color/primaryDarkColor</item>
-        <item name="colorAccent">@color/secondaryDarkColor</item>
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/bp_accent</item>
+        <item name="colorOnPrimary">@color/bp_on_accent</item>
+
+        <item name="colorSurface">@color/bp_surface</item>
+        <item name="colorOnSurface">@color/bp_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/bp_on_surface_muted</item>
+
+        <item name="colorOutline">@color/bp_outline</item>
+
+        <item name="android:colorBackground">@color/bp_background</item>
+        <item name="android:statusBarColor">@color/bp_header</item>
+        <item name="android:navigationBarColor">@color/bp_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.BP.BottomSheetDialog</item>
     </style>
 
-    <style name="AppThemeBar" parent="Theme.AppCompat.Light.DarkActionBar">
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/primaryColor</item>
-        <item name="colorPrimaryDark">@color/primaryDarkColor</item>
-        <item name="colorAccent">@color/secondaryDarkColor</item>
+    <style name="ThemeOverlay.BP.Toolbar" parent="">
+        <item name="colorControlNormal">@color/bp_header_title</item>
     </style>
+
+    <style name="ThemeOverlay.BP.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.BP.BottomSheet</item>
+    </style>
+
+    <style name="Widget.BP.BottomSheet" parent="Widget.Material3.BottomSheet">
+        <item name="backgroundTint">@color/bp_surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.BP.Sheet</item>
+    </style>
+
+    <style name="ShapeAppearance.BP.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
 </resources>

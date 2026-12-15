@@ -5,13 +5,14 @@ def appProperties = new Properties()
 appProperties.load(new FileInputStream(appPropertiesFile))
 
 android {
+    namespace 'com.diasjoao.bolanatv'
     defaultConfig {
         applicationId "com.diasjoao.bolanatv"
-        minSdkVersion 24
         compileSdkVersion 37
+        minSdkVersion 26
         targetSdkVersion 37
-        versionCode 6
-        versionName "3.1"
+        versionCode 11
+        versionName "4.4.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         manifestPlaceholders = [ads_application_id: appProperties['ads_application_id']]
@@ -22,34 +23,43 @@ android {
         resValue("string", "api_url_bola_na_tv", appProperties['api_url_bola_na_tv'])
     }
     buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        buildTypes {
+            release {
+                minifyEnabled true
+                shrinkResources true
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                        'proguard-rules.pro'
+            }
         }
     }
     compileOptions {
-        targetCompatibility = 1.8
-        sourceCompatibility = 1.8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
-    namespace 'com.diasjoao.bolanatv'
 }
 
 dependencies {
-    implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'androidx.activity:activity-ktx:1.13.0'
     implementation 'androidx.appcompat:appcompat:1.8.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    implementation("com.squareup.okhttp3:okhttp:5.5.0")
-    implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
-    implementation 'androidx.preference:preference:1.2.1'
     implementation 'androidx.navigation:navigation-fragment:2.10.2'
     implementation 'androidx.navigation:navigation-ui:2.10.2'
-    testImplementation 'junit:junit:4.13.2'
+    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+
+    implementation 'com.android.volley:volley:1.2.1'
+    implementation 'com.github.shuhart:stickyheader:1.1.0'
+    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.5.0'
+
+    implementation 'org.jsoup:jsoup:1.23.2'
+
     androidTestImplementation 'androidx.test:runner:1.7.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
-    implementation 'com.github.shuhart:stickyheader:1.1.0'
-    implementation files('libs/jsoup-1.12.1.jar')
-    implementation 'com.android.volley:volley:1.2.1'
+
+    testImplementation 'junit:junit:4.13.2'
 }
