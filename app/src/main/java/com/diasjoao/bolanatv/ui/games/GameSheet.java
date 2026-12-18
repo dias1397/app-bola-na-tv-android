@@ -16,6 +16,7 @@ import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
 
 import com.diasjoao.bolanatv.R;
+import com.diasjoao.bolanatv.analytics.Analytics;
 import com.diasjoao.bolanatv.data.Game;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
@@ -112,6 +113,8 @@ public class GameSheet extends BottomSheetDialogFragment {
                 .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, start + 2 * 60 * 60 * 1000L);
         try {
             startActivity(intent);
+            Analytics.addToCalendar(requireContext(), home, away, comp, channel,
+                    (start - System.currentTimeMillis()) / (24L * 60 * 60 * 1000));
             dismiss();
         } catch (ActivityNotFoundException e) {
             Toast.makeText(requireContext(), getString(R.string.toast_no_calendar),
