@@ -16,6 +16,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.bolanatv.R;
+import com.diasjoao.bolanatv.analytics.Analytics;
 import com.diasjoao.bolanatv.data.Team;
 import com.diasjoao.bolanatv.data.TeamCatalog;
 import com.diasjoao.bolanatv.settings.FavoriteSettings;
@@ -89,6 +90,7 @@ public class FavoriteActivity extends AppCompatActivity {
 
         findViewById(R.id.current_remove).setOnClickListener(v -> {
             FavoriteSettings.setTeam(this, null);
+            Analytics.syncFavoriteTeam(this);
             render();
         });
 
@@ -170,7 +172,8 @@ public class FavoriteActivity extends AppCompatActivity {
         ((RadioButton) v.findViewById(R.id.radio)).setChecked(selected);
         v.setOnClickListener(x -> {
             FavoriteSettings.setTeam(this, team.id);
-            FavoriteSettings.markIntroSeen(this); // the first-use card never comes back
+            Analytics.syncFavoriteTeam(this);
+            FavoriteSettings.markIntroSeen(this);
             render();
             scroll.smoothScrollTo(0, 0); // show the "O teu favorito" card that just appeared
         });

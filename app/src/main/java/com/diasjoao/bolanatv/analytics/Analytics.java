@@ -3,6 +3,9 @@ package com.diasjoao.bolanatv.analytics;
 import android.content.Context;
 import android.os.Bundle;
 
+import com.diasjoao.bolanatv.data.Team;
+import com.diasjoao.bolanatv.data.TeamCatalog;
+import com.diasjoao.bolanatv.settings.FavoriteSettings;
 import com.google.firebase.analytics.FirebaseAnalytics;
 
 public final class Analytics {
@@ -18,6 +21,19 @@ public final class Analytics {
         if (channel != null) params.putString("channel", channel);
         params.putLong("days_until_kickoff", Math.max(0, daysUntilKickoff));
         log(context, "add_to_calendar", params);
+    }
+
+    public static void syncFavoriteTeam(Context context) {
+        Context app = context.getApplicationContext();
+        String id = FavoriteSettings.teamId(app);
+        Team team = id == null ? null : TeamCatalog.get(app).byId(id);
+        String value = team == null ? null : team.name;
+
+        if (value != null && value.length() > 36) {
+            value = value.substring(0, 36);
+        }
+
+        FirebaseAnalytics.getInstance(app).setUserProperty("favorite_team", value);
     }
 
     private static void log(Context context, String name, Bundle params) {
