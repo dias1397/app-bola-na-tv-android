@@ -1,4 +1,6 @@
 apply plugin: 'com.android.application'
+apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.firebase.crashlytics'
 
 def appPropertiesFile = rootProject.file("app/src/main/assets/app.properties")
 def appProperties = new Properties()
@@ -23,13 +25,11 @@ android {
         resValue("string", "api_url_bola_na_tv", appProperties['api_url_bola_na_tv'])
     }
     buildTypes {
-        buildTypes {
-            release {
-                minifyEnabled true
-                shrinkResources true
-                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
-                        'proguard-rules.pro'
-            }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
         }
     }
     compileOptions {
@@ -51,12 +51,16 @@ dependencies {
 
     implementation 'com.android.volley:volley:1.2.1'
     implementation 'com.github.shuhart:stickyheader:1.1.0'
-    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.gms:play-services-ads:25.6.0'
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
-    implementation 'com.squareup.okhttp3:okhttp:5.5.0'
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
 
-    implementation 'org.jsoup:jsoup:1.23.2'
+    implementation 'org.jsoup:jsoup:1.24.1'
+
+    implementation platform('com.google.firebase:firebase-bom:35.3.0')
 
     androidTestImplementation 'androidx.test:runner:1.7.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
