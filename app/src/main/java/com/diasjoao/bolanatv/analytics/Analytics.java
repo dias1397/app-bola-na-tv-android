@@ -36,6 +36,13 @@ public final class Analytics {
         FirebaseAnalytics.getInstance(app).setUserProperty("favorite_team", value);
     }
 
+    public static void channelVisibilityChanged(Context context, String channel, boolean visible) {
+        Bundle params = new Bundle();
+        params.putString("channel", channel);
+        params.putLong("visible", visible ? 1 : 0);
+        log(context, "channel_visibility_changed", params);
+    }
+
     private static void log(Context context, String name, Bundle params) {
         FirebaseAnalytics.getInstance(context.getApplicationContext()).logEvent(name, params);
     }
