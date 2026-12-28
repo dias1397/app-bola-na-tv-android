@@ -76,6 +76,8 @@ public class GameSheet extends BottomSheetDialogFragment {
 
         view.findViewById(R.id.sheet_calendar).setOnClickListener(v ->
                 addToCalendar(home, away, comp, channel, date, time));
+        view.findViewById(R.id.sheet_share).setOnClickListener(v ->
+                shareGame(home, away, comp, channel, date, time));
     }
 
     private long kickoffMillis(String date, String time) {
@@ -118,6 +120,27 @@ public class GameSheet extends BottomSheetDialogFragment {
             dismiss();
         } catch (ActivityNotFoundException e) {
             Toast.makeText(requireContext(), getString(R.string.toast_no_calendar),
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void shareGame(String home, String away, String comp, String channel,
+                           String date, String time) {
+        String text = getString(R.string.sheet_share_message,
+                home, away, comp, whenText(date, time), channel);
+        Intent intent = new Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, text);
+        try {
+            startActivity(Intent.createChooser(intent, getString(R.string.sheet_share)));
+            long start = kickoffMillis(date, time);
+            long daysUntilKickoff = start < 0
+                    ? -1
+                    : Math.max(0, (start - System.currentTimeMillis()) / (24L * 60 * 60 * 1000));
+            Analytics.shareGame(requireContext(), home, away, comp, channel, daysUntilKickoff);
+            dismiss();
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(requireContext(), getString(R.string.toast_no_share),
                     Toast.LENGTH_SHORT).show();
         }
     }

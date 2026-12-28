@@ -26,8 +26,11 @@
 
     <string name="sheet_where">Onde ver</string>
     <string name="sheet_add_calendar">Adicionar ao calendário</string>
+    <string name="sheet_share">Partilhar</string>
+    <string name="sheet_share_message">⚽ %1$s – %2$s (%3$s)\n📅 %4$s\n📺 %5$s\n\nPartilhado via Bola na TV</string>
     <string name="toast_invalid_date">Data inválida</string>
     <string name="toast_no_calendar">Sem aplicação de calendário</string>
+    <string name="toast_no_share">Sem aplicação para partilhar</string>
 
     <string name="menu_channels">Canais</string>
     <string name="channels_title">Canais</string>
