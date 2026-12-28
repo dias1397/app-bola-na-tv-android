@@ -14,6 +14,8 @@ import com.google.android.gms.ads.MobileAds;
 import com.google.android.ump.ConsentInformation;
 import com.google.android.ump.ConsentRequestParameters;
 import com.google.android.ump.UserMessagingPlatform;
+import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -73,8 +75,17 @@ public final class AdsManager {
         startAdsIfAllowed();
     }
 
+    private void updateAnalyticsCollection() {
+        boolean allowed = consent.canRequestAds();
+        FirebaseAnalytics.getInstance(activity).setAnalyticsCollectionEnabled(allowed);
+        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(allowed);
+    }
+
     private void startAdsIfAllowed() {
-        if (isReleased() || !consent.canRequestAds() || !started.compareAndSet(false, true)) return;
+        if (isReleased()) return;
+
+        updateAnalyticsCollection();
+        if (!consent.canRequestAds() || !started.compareAndSet(false, true)) return;
         new Thread(() -> MobileAds.initialize(activity,
                 status -> activity.runOnUiThread(this::loadBanner))).start();
     }
