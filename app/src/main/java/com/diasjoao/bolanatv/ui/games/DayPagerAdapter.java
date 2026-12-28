@@ -6,6 +6,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -175,20 +176,23 @@ public class DayPagerAdapter extends RecyclerView.Adapter<DayPagerAdapter.PageVH
             list.setLayoutManager(new LinearLayoutManager(v.getContext()));
             list.setAdapter(adapter);
 
-            // A diagonal scroll must not turn into a swipe to the next day: the day pager only
-            // takes over when the first movement is clearly horizontal.
+            SwipeRefreshLayout swipe = v.findViewById(R.id.swipe);
+
             list.addOnItemTouchListener(new RecyclerView.SimpleOnItemTouchListener() {
                 private float startX, startY;
                 private boolean decided;
 
                 @Override
                 public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
+                    ViewParent pagerParent = swipe.getParent();
+                    if (pagerParent == null) return false;
+
                     switch (e.getActionMasked()) {
                         case MotionEvent.ACTION_DOWN:
                             startX = e.getX();
                             startY = e.getY();
                             decided = false;
-                            rv.getParent().requestDisallowInterceptTouchEvent(true);
+                            pagerParent.requestDisallowInterceptTouchEvent(true);
                             break;
 
                         case MotionEvent.ACTION_MOVE:
@@ -198,13 +202,13 @@ public class DayPagerAdapter extends RecyclerView.Adapter<DayPagerAdapter.PageVH
                             int slop = ViewConfiguration.get(rv.getContext()).getScaledTouchSlop();
                             if (dx > slop || dy > slop) {
                                 decided = true;
-                                if (dx > dy * 1.5f) { // clearly horizontal: let the pager change day
-                                    rv.getParent().requestDisallowInterceptTouchEvent(false);
+                                if (dx > dy * 1.5f) {
+                                    pagerParent.requestDisallowInterceptTouchEvent(false);
                                 }
                             }
                             break;
                     }
-                    return false; // only observes, the list still handles the touch
+                    return false;
                 }
             });
 
@@ -213,11 +217,9 @@ public class DayPagerAdapter extends RecyclerView.Adapter<DayPagerAdapter.PageVH
             v.findViewById(R.id.channels_edit).setOnClickListener(x -> listener.onEditChannels());
             v.findViewById(R.id.channels_show_all).setOnClickListener(x -> listener.onShowAllChannels());
 
-            SwipeRefreshLayout swipe = v.findViewById(R.id.swipe);
             swipe.setColorSchemeResources(R.color.bp_accent);
             swipe.setProgressBackgroundColorSchemeResource(R.color.bp_surface);
             swipe.setOnRefreshListener(listener::onRefresh);
-            // The container is a FrameLayout, so tell the swipe layout when the LIST is scrolled.
             swipe.setOnChildScrollUpCallback((parent, child) -> list.canScrollVertically(-1));
         }
     }
