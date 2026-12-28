@@ -11,12 +11,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.bolanatv.R;
+import com.diasjoao.bolanatv.analytics.Analytics;
 import com.diasjoao.bolanatv.settings.ChannelSettings;
 import com.diasjoao.bolanatv.ui.games.ChannelStyle;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -31,7 +33,10 @@ public class ChannelsActivity extends AppCompatActivity {
     private final List<Row> rows = new ArrayList<>();
     private TextView summary;
     private View showAll;
-    private boolean updating; // true while the code (not the user) changes the switches
+    private boolean updating;
+
+    private final Set<String> initiallyVisible = new HashSet<>();
+    private boolean snapshotTaken;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +60,13 @@ public class ChannelsActivity extends AppCompatActivity {
 
         buildRows();
         updateSummary();
+
+        for (Row r : rows) {
+            if (r.toggle.isChecked()) {
+                initiallyVisible.add(r.tag.getText().toString());
+            }
+        }
+        snapshotTaken = true;
     }
 
     private void buildRows() {
@@ -116,5 +128,28 @@ public class ChannelsActivity extends AppCompatActivity {
         }
         summary.setText(getString(R.string.channels_summary, visible, rows.size()));
         showAll.setVisibility(visible < rows.size() ? View.VISIBLE : View.INVISIBLE);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+
+        if (!snapshotTaken) {
+            return;
+        }
+
+        for (Row r : rows) {
+            String name = r.tag.getText().toString();
+            boolean now = r.toggle.isChecked();
+
+            if (now != initiallyVisible.contains(name)) {
+                Analytics.channelVisibilityChanged(this, name, now);
+                if (now) {
+                    initiallyVisible.add(name);
+                } else {
+                    initiallyVisible.remove(name);
+                }
+            }
+        }
     }
 }
